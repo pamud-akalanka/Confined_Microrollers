@@ -1,0 +1,2 @@
+This contains data files to recreate the plot which basically characterizes the length scale from the
+spatial freqwuencies in the image and the timescale for the pattern to undergo steady state behavior.
