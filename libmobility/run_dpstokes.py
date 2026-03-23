@@ -1,6 +1,5 @@
 import numpy as np
 from functools import partial
-import sys
 from numba import njit, prange
 from libMobility import DPStokes
 import utils
@@ -11,9 +10,8 @@ def main():
     # unit system is : (Length scale- um, Force- pN, Energy scale- aJ, Time scale- s, Mass - mg)
 
     a = 1.02  # particle radius, um
-    D = 2.0 * a  # particle diameter, um
-    eta = 0.9544e-3  # at 22 degree c elsius   #1.0e-3 #Pa.s at 20 degree celsius
-    period_offset = 16 * a  # To make the periodic grid larger than the BOX
+    eta = 0.9544e-3  # at 22 degree c elsius
+    period_offset = 16 * a  # To make the periodic grid larger than the particle box
     Lx = 1020 + period_offset
     Ly = 1020 + period_offset
     Lz = -1  # negative numbers imply no periodicity
@@ -85,7 +83,7 @@ def main():
     solver.setPositions(r_vecs)
     forces = force_calc(r_vecs, r0, fix_index)
     forces = forces.reshape((Np, 3))
-    forces_dueto_sterics = force_steric(r_vecs, neighbor_list, offsets, fix_index)
+    forces_dueto_sterics = force_steric(r_vecs, neighbor_list, offsets)
     forces += forces_dueto_sterics
     vel_p, _ = solver.Mdot(forces, torques)
 
@@ -93,7 +91,7 @@ def main():
         forces = force_calc(r_vecs, r0, fix_index)
         forces = forces.reshape((Np, 3))
 
-        forces_dueto_sterics = force_steric(r_vecs, neighbor_list, offsets, fix_index)
+        forces_dueto_sterics = force_steric(r_vecs, neighbor_list, offsets)
         forces += forces_dueto_sterics
 
         solver.setPositions(r_vecs)
@@ -175,7 +173,6 @@ def blob_blob_sterics(
     r_vectors,
     list_of_neighbors,
     offsets,
-    n_exclude,
     L,
     a,
     repulsion_strength,

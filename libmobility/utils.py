@@ -1,7 +1,6 @@
 from scipy import spatial
 import numpy as np
 from numba import njit, prange
-import json
 
 
 def build_neighbor_list(r_vectors, L, r_cut):
@@ -31,22 +30,3 @@ def periodize_r_vecs(r_vecs_np, L, Nb):
                 while r_vecs[k, i] > L[i]:
                     r_vecs[k, i] -= L[i]
     return r_vecs
-
-
-# only ever append to filename but as csv of flattened xyz
-# note that if the file already exists it'll just start adding on to the end
-def save_pos(pos, current_time, filename):
-    with open(filename, "a") as f:
-        row = [current_time] + pos.flatten().tolist()
-        f.write(",".join(map(str, row)) + "\n")
-
-
-def save_params_json(params):
-    with open("params.json", "w") as f:
-        json.dump(params, f, indent=4)
-    print("Saved parameters to params.json")
-
-
-def log(message, filename="log.txt"):
-    with open(filename, "a") as f:
-        f.write(message + "\n")
