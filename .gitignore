@@ -1,2 +1,6 @@
 __pycache__
 .vscode
+*.png
+*.svg
+*.txt
+*.csv
