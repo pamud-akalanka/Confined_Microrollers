@@ -4,8 +4,8 @@ This repository contains code to reproduce simulations and figures from the pape
 
 Directories are numbered according to the figure they help recreate from the article. Some directories contain READMEs with more information on how to use each code.
 1. domain_render creates a ray-traced visualization of the experimental and simulation configuration.
-2. 
-3. 
+2. velocity_statistics plots MSDs and velocity distributions of experimental data
+3. Not included
 4. 
 5. 
 6. 
