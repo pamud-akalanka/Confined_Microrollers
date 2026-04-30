@@ -1,0 +1,5 @@
+The main simulation file is `calc_flow_fields.py` which sets up a small domained that is confined in $z$, periodic in $y$, and with the option to be either confined or periodic in $x$. The domain contains a small number of rigid multiblob microrollers, and we apply a torque to rollers and calculate the resulting fluid velocity flow field. Flow fields can be calculated for different domain heights, lengths, and with the option for walls (built out of particles) in $x$. 
+
+`plotting.py` contains the code to actually visualize the flow fields and plot streamlines. The plotting functions are called directly from the simulation file. Note that we select start points and length for each streamline independently. While there are default streamlines provided by matplotlib's streamplot, they'll likely be overcrowded and poorly placed.
+
+There is an additional helper `fig_from_data.py` which reads in saved simulation data and creates the same plot. Domains with $H > 20$ can be slow to calculate so this utility is useful for perfecting placement of streamlines without waiting to regenerate data.

@@ -1,0 +1,22 @@
+name: confined_rollers
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python
+#  - cuda-version==12.9 # Uncomment if your GPU needs a specific CUDA version
+  - libMobility<2
+  - numpy
+  - scipy
+  - numba
+  - matplotlib
+  - pyvista
+  - pyamg
+  - seaborn
+  - mono
+  - pythonnet
+  - libopenblas=*=*openmp*
+  - stochasticHydroTools::RigidBodyLight==v0.3.0
+  - pip
+  - pip:
+    - plotoptix

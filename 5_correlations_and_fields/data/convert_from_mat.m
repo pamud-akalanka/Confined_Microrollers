@@ -1,0 +1,11 @@
+load('PIVlab_experiment.mat')
+writematrix(u_original, 'exp_u.csv')
+writematrix(v_original, 'exp_v.csv')
+writematrix(x, 'exp_x.csv')
+writematrix(y, 'exp_y.csv')
+
+load('PIVlab_sims_fov350.mat')
+writematrix(u_original, 'sims_u_original.csv')
+writematrix(v_original, 'sims_v_original.csv')
+writematrix(x, 'sims_x.csv')
+writematrix(y, 'sims_y.csv')
